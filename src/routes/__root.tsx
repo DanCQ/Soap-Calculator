@@ -5,6 +5,11 @@ import appCss from "../styles.css?url";
 
 const APP_NAME = "Soap";
 
+/** Public file URL. Vite's `base` is `/` for dev and Vercel, `/Soap-Calculator/` for Pages. */
+function publicFile(path: string): string {
+  return `${import.meta.env.BASE_URL}${path}`;
+}
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -24,10 +29,10 @@ export const Route = createRootRoute({
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/svg+xml", href: publicFile("favicon.svg") },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/icon-192.png" },
+      { rel: "manifest", href: publicFile("manifest.webmanifest") },
+      { rel: "apple-touch-icon", href: publicFile("icon-192.png") },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
